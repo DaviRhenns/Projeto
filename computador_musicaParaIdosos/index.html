@@ -43,7 +43,39 @@ select:focus-visible,button:focus-visible{outline:4px solid var(--text);outline-
 .ex-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:1rem;color:var(--muted);margin:8px 0 0}
 .chk input{width:22px;height:22px}
+.pad.opcao{outline:4px dashed var(--text);outline-offset:2px}
 .pad.guia{outline:6px solid var(--text);outline-offset:3px;filter:brightness(1.4);transform:scale(1.06);z-index:1}
+.grupo{border:2px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--bg)}
+.grupo summary{cursor:pointer;font-weight:700;font-size:1.2rem;padding:14px;border-radius:10px}
+.grupo summary:focus-visible{outline:4px solid var(--text);outline-offset:2px}
+.grupo summary small{display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:2px}
+.grupo.desafio{border-color:var(--accent)}
+.grupo .lista{padding:0 10px 4px}
+/* ---- Jogo do ritmo ---- */
+.ex-titulo{font-weight:700;font-size:1.1rem;margin:14px 0 8px;color:var(--muted)}
+.edit.novo{border-width:3px}
+.rt-placar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:.9rem;color:var(--muted);margin:6px 0 8px}
+.rt-placar b{display:block;font-size:1.5rem;color:var(--text)}
+.rt-pista{position:relative;height:min(52vh,380px);border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden;
+  display:grid;grid-template-columns:repeat(5,1fr)}
+.rt-pista:focus{outline:none}
+.rt-col{border-right:1px solid var(--line)}
+.rt-col:nth-child(5){border-right:0}
+.rt-linha{position:absolute;left:0;right:0;bottom:64px;height:6px;margin-bottom:-3px;background:var(--text);opacity:.85}
+.rt-nota{position:absolute;top:0;width:calc(20% - 12px);height:44px;margin-top:-22px;border-radius:10px;background:var(--c);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;box-shadow:0 4px 0 rgba(0,0,0,.28);will-change:transform}
+.rt-nota.ok{opacity:0;transition:opacity .2s}
+.rt-nota.perdeu{filter:grayscale(1);opacity:.35}
+.rt-fb{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:700;font-size:1.3rem;color:var(--accent);pointer-events:none}
+.rt-fb.ruim{color:var(--muted)}
+.rt-teclas{position:absolute;left:0;right:0;bottom:0;height:58px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 6px 6px}
+.rt-tecla{border:0;border-radius:10px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:.95rem;line-height:1.1;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 0 rgba(0,0,0,.28);user-select:none;padding:2px}
+.rt-tecla small{display:block;font-size:.75rem;opacity:.9}
+.rt-tecla.hit,.rt-tecla.vem{filter:brightness(1.3)}
+.rt-tecla.vem{outline:3px solid var(--text);outline-offset:-3px}
+.rt-tecla.hit{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.rt-estrelas{font-size:2rem;letter-spacing:4px;color:var(--accent);margin:0 0 4px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -75,10 +107,117 @@ select:focus-visible,button:focus-visible{outline:4px solid var(--text);outline-
   <button class="edit" id="btn-ex" type="button">Exercícios</button>
   <div class="ex-painel" id="ex-painel" hidden>
     <div id="ex-escolha">
-      <button class="edit" data-ex="0" type="button">Exercício 1: subindo a escala</button>
-      <button class="edit" data-ex="1" type="button">Exercício 2: Brilha, brilha, estrelinha</button>
-      <button class="edit" data-ex="2" type="button">Exercício 3: pulando notas</button>
-      <button class="edit" data-ex="3" type="button">Exercício 4: Ode à Alegria</button>
+      <details class="grupo">
+        <summary>Sequência<small>Escute e repita as notas na mesma ordem</small></summary>
+        <div class="lista">
+          <button class="edit" data-ex="0" type="button">1. Subindo a escala</button>
+          <button class="edit" data-ex="4" type="button">2. Descendo a escala</button>
+          <button class="edit" data-ex="1" type="button">3. Brilha, brilha, estrelinha</button>
+          <button class="edit" data-ex="5" type="button">4. Arpejo de Dó</button>
+          <button class="edit" data-ex="2" type="button">5. Pulando notas</button>
+          <button class="edit" data-ex="6" type="button">6. Degraus</button>
+          <button class="edit" data-ex="7" type="button">7. Dó, ré, mi, fá</button>
+          <button class="edit" data-ex="3" type="button">8. Ode à Alegria</button>
+        </div>
+      </details>
+      <details class="grupo">
+        <summary>Sequência ao contrário<small>Escute e toque as notas de trás para frente</small></summary>
+        <div class="lista">
+          <button class="edit" data-contrario="0" type="button">1. Fácil: 3 notas, de Dó a Sol</button>
+          <button class="edit" data-contrario="1" type="button">2. 4 notas, de Dó a Sol</button>
+          <button class="edit" data-contrario="2" type="button">3. 5 notas, de Dó a Dó agudo</button>
+          <button class="edit" data-contrario="3" type="button">4. 6 notas, de Dó a Dó agudo</button>
+          <button class="edit" data-contrario="4" type="button">5. Desafio: 7 notas, em todo o teclado</button>
+        </div>
+      </details>
+      <details class="grupo">
+        <summary>Qual nota sumiu?<small>A sequência toca de novo sem uma nota. Descubra qual</small></summary>
+        <div class="lista">
+          <button class="edit" data-sumiu="0" type="button">1. Fácil: 4 notas, de Dó a Sol</button>
+          <button class="edit" data-sumiu="1" type="button">2. Médio: 5 notas, de Dó a Dó agudo</button>
+          <button class="edit" data-sumiu="2" type="button">3. Difícil: 6 notas</button>
+          <button class="edit" data-sumiu="3" type="button">4. Desafio: 7 notas, em todo o teclado</button>
+        </div>
+      </details>
+      <details class="grupo">
+        <summary>Mais grave e mais aguda<small>Ache o som mais grosso e o mais fino</small></summary>
+        <div class="lista">
+          <button class="edit" data-grave="0" type="button">1. Duas notas bem diferentes</button>
+          <button class="edit" data-grave="1" type="button">2. Três notas</button>
+          <button class="edit" data-grave="2" type="button">3. Quatro notas</button>
+          <button class="edit" data-grave="3" type="button">4. Três notas vizinhas</button>
+          <button class="edit" data-grave="4" type="button">5. Desafio: cinco notas</button>
+        </div>
+      </details>
+      <details class="grupo">
+        <summary>Repita o ritmo<small>Escute um ritmo numa tecla só e toque igual</small></summary>
+        <div class="lista">
+          <button class="edit" data-ritmo="0" type="button">1. Fácil: 4 toques, sem pressa</button>
+          <button class="edit" data-ritmo="1" type="button">2. Com toques rápidos</button>
+          <button class="edit" data-ritmo="2" type="button">3. Ritmos mais longos</button>
+          <button class="edit" data-ritmo="3" type="button">4. Desafio: ritmos balançados</button>
+        </div>
+      </details>
+      <details class="grupo">
+        <summary>Jogo do ritmo<small>As notas caem: toque na hora certa</small></summary>
+        <div class="lista">
+          <button class="edit" data-rt="0" type="button">1. Subindo e descendo a escala</button>
+          <button class="edit" data-rt="5" type="button">2. Escada</button>
+          <button class="edit" data-rt="1" type="button">3. Pulando notas</button>
+          <button class="edit" data-rt="2" type="button">4. Maria tinha um carneirinho</button>
+          <button class="edit" data-rt="4" type="button">5. Dó, ré, mi, fá</button>
+          <button class="edit" data-rt="3" type="button">6. Ode à Alegria</button>
+          <button class="edit" data-rt="6" type="button">7. Ode à Alegria, segunda parte</button>
+          <button class="edit" data-rt="7" type="button">8. Notas rápidas</button>
+        </div>
+      </details>
+      <details class="grupo desafio">
+        <summary>Desafio<small>Uma melodia com notas e ritmo. Escute e toque igual</small></summary>
+        <div class="lista">
+          <button class="edit" data-desafio="0" type="button">1. Três notas</button>
+          <button class="edit" data-desafio="1" type="button">2. Sobe e desce</button>
+          <button class="edit" data-desafio="2" type="button">3. Passos curtos</button>
+          <button class="edit" data-desafio="3" type="button">4. Dó, ré, mi, fá</button>
+          <button class="edit" data-desafio="4" type="button">5. Maria tinha um carneirinho</button>
+          <button class="edit" data-desafio="5" type="button">6. Brilha, brilha, estrelinha</button>
+          <button class="edit" data-desafio="6" type="button">7. Ode à Alegria, começo</button>
+          <button class="edit" data-desafio="7" type="button">8. Ode à Alegria, final</button>
+        </div>
+      </details>
+    </div>
+    <div id="rt" hidden>
+      <p class="hint">As notas caem em 5 colunas: Dó, Ré, Mi, Fá e Sol. Quando a nota chegar na linha, toque a tecla da coluna dela. Vale tocar na tela, nas teclas 1 a 5 do teclado ou na primeira fileira do painel.</p>
+      <p class="rt-estrelas" id="rt-estrelas" aria-hidden="true"></p>
+      <label for="rt-musica">Música</label>
+      <select id="rt-musica">
+        <option value="0">Subindo e descendo a escala</option>
+        <option value="1">Pulando notas</option>
+        <option value="2">Maria tinha um carneirinho</option>
+        <option value="3">Ode à Alegria</option>
+        <option value="4">Dó, ré, mi, fá</option>
+        <option value="5">Escada</option>
+        <option value="6">Ode à Alegria, segunda parte</option>
+        <option value="7">Notas rápidas</option>
+      </select>
+      <label for="rt-vel">Velocidade</label>
+      <select id="rt-vel">
+        <option value="55">Devagar</option>
+        <option value="75" selected>Normal</option>
+        <option value="100">Rápido</option>
+      </select>
+      <p class="hint" id="rt-recorde"></p>
+      <div class="ex-acoes">
+        <button class="edit" id="rt-comecar" type="button">Começar</button>
+        <button class="edit" id="rt-voltar" type="button">Voltar</button>
+      </div>
+    </div>
+    <div id="rt-jogo" hidden>
+      <div class="rt-placar" aria-hidden="true">
+        <span>Pontos<b id="rt-pontos">0</b></span><span>Seguidas<b id="rt-combo">0</b></span>
+        <span>Acertos<b id="rt-acertos">0</b></span><span>Erros<b id="rt-erros">0</b></span>
+      </div>
+      <div class="rt-pista" id="rt-pista" tabindex="-1" aria-label="Pista das notas: Dó, Ré, Mi, Fá e Sol"><div class="rt-col"></div><div class="rt-col"></div><div class="rt-col"></div><div class="rt-col"></div><div class="rt-col"></div><div class="rt-linha"></div><div class="rt-fb" id="rt-fb" aria-hidden="true"></div><div class="rt-teclas" id="rt-teclas"></div></div>
+      <button class="edit" id="rt-parar" type="button">Parar o jogo</button>
     </div>
     <p class="ex-msg" id="ex-msg" aria-live="polite"></p>
     <p class="hint" id="ex-prog"></p>
@@ -259,23 +398,36 @@ async function btCaiu(){
 }
 if(!navigator.bluetooth){
   btBotao.disabled=true;
-  btMsg("Para usar o painel por Bluetooth, abra esta página no Chrome ou no Edge (endereço localhost).");
+  btMsg(window.isSecureContext
+    ?"Para usar o painel por Bluetooth, abra esta página no Chrome ou no Edge."
+    :"O Bluetooth só funciona em http://localhost:8000. Você abriu por "+location.host+". Troque o endereço para localhost.");
 }
 btBotao.onclick=async()=>{
   ac();
   if(btDisp&&btDisp.gatt.connected){btManual=true;btDisp.gatt.disconnect();return;}
   try{
     btMsg("Procurando o painel... escolha-o na janela que abrir.");
-    btDisp=await navigator.bluetooth.requestDevice({filters:[{services:[BT_SERVICO]}]});
+    // Procura pelo código do serviço OU pelo nome, para o painel aparecer na lista
+    // mesmo que o anúncio do ESP32 não traga o código.
+    btDisp=await navigator.bluetooth.requestDevice({
+      filters:[{services:[BT_SERVICO]},{namePrefix:"MeuInstr"}],
+      optionalServices:[BT_SERVICO]
+    });
     btDisp.addEventListener("gattserverdisconnected",btCaiu);
     await btLigar();
   }catch(e){
-    btMsg(e.name==="NotFoundError"?"Nenhum painel escolhido.":"Não consegui conectar. Ligue o painel, deixe-o perto e tente de novo.");
+    console.error("Bluetooth:",e);
+    btMsg(e.name==="NotFoundError"
+      ?(/adapter|adaptador/i.test(e.message)
+        ?"O Bluetooth do computador está desligado ou não foi encontrado. Ligue o Bluetooth e tente de novo."
+        :"Nenhum painel escolhido ("+e.message+").")
+      :"Não consegui conectar ("+e.name+": "+e.message+"). Ligue o painel, deixe-o perto e tente de novo.");
   }
 };
 // ---- Exercícios de sequência (piano) ----
 const el=id=>document.getElementById(id);
-const EXERCICIOS=[{notas:[0,1,2,3,4]},{notas:[0,0,4,4,5,5,4]},{notas:[0,2,4,7,9,7,4,2,0]},{notas:[2,2,3,4,4,3,2,1,0,0,1,2]}];
+const EXERCICIOS=[{notas:[0,1,2,3,4]},{notas:[0,0,4,4,5,5,4]},{notas:[0,2,4,7,9,7,4,2,0]},{notas:[2,2,3,4,4,3,2,1,0,0,1,2]},
+  {notas:[7,6,5,4,3,2,1,0]},{notas:[0,2,4,7,4,2,0]},{notas:[0,2,1,3,2,4,3,5,4]},{notas:[0,1,2,3,3,3,0,1,0,1,1,1]}];
 const exBloco=el("ex"),exAbrir=el("btn-ex"),exPainel=el("ex-painel"),exEscolha=el("ex-escolha"),
       exMsg=el("ex-msg"),exProg=el("ex-prog"),exAcoes=el("ex-acoes"),exVoz=el("ex-voz");
 let exToken=0,exEntrada=null,exResolve=null,exAtual=0;
@@ -296,12 +448,13 @@ function falar(t,ok){
 function exLimpar(){
   exToken++;exEntrada=null;
   if(exResolve){exResolve("cancelado");exResolve=null;}
-  pads.forEach(p=>p.classList.remove("guia"));ledEnviar(255);
+  pads.forEach(p=>p.classList.remove("guia","opcao"));ledEnviar(255);
   if("speechSynthesis" in window)speechSynthesis.cancel();
 }
 function exParar(){
   exLimpar();exMsg.textContent="";exMsg.classList.remove("ok");exProg.textContent="";
   exAcoes.hidden=true;exEscolha.hidden=false;
+  rtReset();
 }
 async function comemorar(token){
   for(let k=0;k<N;k++){
@@ -310,7 +463,7 @@ async function comemorar(token){
   }
 }
 async function exIniciar(id){
-  exLimpar();exAtual=id;ac();
+  exLimpar();exAtual=id;ac();exRepetir=()=>exIniciar(exAtual);
   const seq=EXERCICIOS[id].notas,token=exToken;
   exEscolha.hidden=true;exAcoes.hidden=false;
   while(true){
@@ -349,13 +502,306 @@ async function exIniciar(id){
     await dormir(2500);
   }
 }
+// ---- Exercícios 5 e 6: qual nota sumiu? / grave ou aguda? ----
+let exRepetir=()=>exIniciar(exAtual);
+const sorteio=n=>Math.floor(Math.random()*n);
+const nomeNota=i=>NOTES_PT[i%7];
+function exPedirRepeticao(){   // "Ouvir de novo" enquanto o exercício espera a resposta
+  if(exResolve){const f=exResolve;exResolve=null;exEntrada=null;f("repetir");}
+}
+function esperarToque(){
+  return new Promise(res=>{exResolve=res;exEntrada=i=>{exEntrada=null;exResolve=null;res(i);};});
+}
+function opcoes(lista){pads.forEach((p,i)=>p.classList.toggle("opcao",lista.includes(i)));}
+async function tocarSeq(seq,token,falta){   // falta = posição que fica em silêncio (-1 = nenhuma)
+  for(let k=0;k<seq.length;k++){
+    if(token!==exToken)return false;
+    if(k===falta){
+      exProg.textContent="Nota "+(k+1)+": ? (silêncio)";
+      await dormir(1000);exProg.textContent="";continue;
+    }
+    exProg.textContent="Nota "+(k+1)+" de "+seq.length;
+    luz(seq[k],true);piano(seq[k]);await dormir(750);luz(seq[k],false);await dormir(250);
+  }
+  exProg.textContent="";
+  return token===exToken;
+}
+async function mostrarCerta(i,token){   // acende e toca a resposta certa
+  for(let k=0;k<2&&token===exToken;k++){luz(i,true);piano(i);await dormir(700);luz(i,false);await dormir(250);}
+}
+function placar(certos,total){exProg.textContent="Acertos: "+certos+" de "+total;}
+const SUMIU_NIVEIS=[{tam:4,faixa:5},{tam:5,faixa:8},{tam:6,faixa:8},{tam:7,faixa:15}];
+function embaralhar(a){for(let k=a.length-1;k>0;k--){const j=sorteio(k+1);[a[k],a[j]]=[a[j],a[k]];}return a;}
+async function exSumiu(nivel){
+  exLimpar();ac();exRepetir=exPedirRepeticao;
+  const token=exToken;exEscolha.hidden=true;exAcoes.hidden=false;
+  let certos=0,total=0,ultimaFalta=-1;
+  while(token===exToken){
+    const {tam,faixa}=SUMIU_NIVEIS[nivel],todas=[...Array(faixa).keys()];
+    const seq=embaralhar(todas.slice()).slice(0,tam);   // notas diferentes entre si
+    let falta;do{falta=sorteio(seq.length);}while(falta===ultimaFalta);   // a posição que some muda a cada vez
+    ultimaFalta=falta;
+    const semUma=seq.filter((_,k)=>k!==falta);         // toca de novo pulando a nota, sem silêncio no lugar
+    let r;
+    do{
+      opcoes([]);
+      falar("Escute a sequência.");await dormir(1600);
+      if(!await tocarSeq(seq,token,-1))return;
+      falar("Agora de novo. Uma nota vai sumir.");await dormir(2400);
+      if(!await tocarSeq(semUma,token,-1))return;
+      falar("Qual nota sumiu? Toque essa nota.");
+      opcoes(todas);
+      r=await esperarToque();
+    }while(r==="repetir"&&token===exToken);
+    opcoes([]);
+    if(token!==exToken||r==="cancelado")return;
+    total++;
+    if(r===seq[falta]){certos++;falar("Isso! A nota que sumiu era "+nomeNota(r)+".",true);placar(certos,total);await dormir(2200);}
+    else{falar("Não era essa. A nota que sumiu era "+nomeNota(seq[falta])+". Escute.");placar(certos,total);
+      await dormir(1800);await mostrarCerta(seq[falta],token);await dormir(800);}
+  }
+}
+const GRAVE_NIVEIS=[{n:2,dist:4},{n:3,dist:2},{n:4,dist:2},{n:3,dist:1},{n:5,dist:1}];
+async function exGraveAguda(nivel){
+  exLimpar();ac();exRepetir=exPedirRepeticao;
+  const token=exToken;exEscolha.hidden=true;exAcoes.hidden=false;
+  let certos=0,total=0;
+  while(token===exToken){
+    const {n,dist}=GRAVE_NIVEIS[nivel],qtd=["","","duas","três","quatro","cinco"][n];
+    let seq;   // notas diferentes, com uma distância mínima entre elas
+    do{seq=Array.from({length:n},()=>sorteio(15));}
+    while(seq.some((a,x)=>seq.some((b,y)=>x!==y&&Math.abs(a-b)<dist)));
+    falar("Escute as "+qtd+" notas.");await dormir(1500);
+    if(!await tocarSeq(seq,token,-1))return;
+    let perguntas=[[Math.min(...seq),"grave"],[Math.max(...seq),"aguda"]];
+    if(n===2)perguntas=[perguntas[sorteio(2)]];       // com duas notas, basta uma pergunta
+    for(const [alvo,palavra] of perguntas){
+      falar("Qual é a nota mais "+palavra+"? Toque nela.");
+      let r;
+      while(true){
+        opcoes(seq);
+        r=await esperarToque();
+        if(token!==exToken||r==="cancelado")return;
+        if(r==="repetir"){opcoes([]);if(!await tocarSeq(seq,token,-1))return;falar("Qual é a nota mais "+palavra+"?");continue;}
+        if(!seq.includes(r)){falar("Essa nota não tocou agora. Toque uma das "+qtd+" marcadas.");continue;}
+        break;
+      }
+      opcoes([]);total++;
+      if(r===alvo){certos++;falar(palavra==="grave"?"Isso! Essa é a mais grave, o som mais grosso.":"Isso! Essa é a mais aguda, o som mais fino.",true);placar(certos,total);await dormir(2200);}
+      else{falar("Não. A mais "+palavra+" é esta. Escute.");placar(certos,total);await dormir(1600);await mostrarCerta(alvo,token);await dormir(600);}
+      if(token!==exToken)return;
+    }
+  }
+}
+// ---- Sequência ao contrário ----
+const CONTRARIO_NIVEIS=[{tam:3,faixa:5},{tam:4,faixa:5},{tam:5,faixa:8},{tam:6,faixa:8},{tam:7,faixa:15}];
+async function exContrario(nivel){
+  exLimpar();ac();exRepetir=exPedirRepeticao;
+  const token=exToken;exEscolha.hidden=true;exAcoes.hidden=false;
+  let certos=0,total=0;
+  while(token===exToken){
+    const {tam,faixa}=CONTRARIO_NIVEIS[nivel],todas=[...Array(faixa).keys()];
+    const seq=embaralhar(todas.slice()).slice(0,tam),volta=seq.slice().reverse();
+    let pos=0,r,ouvir=true;
+    while(true){
+      if(ouvir){
+        opcoes([]);falar("Escute a sequência.");await dormir(1600);
+        if(!await tocarSeq(seq,token,-1))return;
+        falar("Agora toque de trás para frente, começando pela última nota.");
+        pos=0;ouvir=false;opcoes(todas);
+      }
+      exProg.textContent="Notas certas: "+pos+" de "+tam;
+      r=await esperarToque();
+      if(token!==exToken||r==="cancelado")return;
+      if(r==="repetir"){ouvir=true;continue;}
+      if(r!==volta[pos])break;
+      if(++pos===tam)break;
+    }
+    opcoes([]);total++;
+    if(pos===tam){certos++;falar("Isso! Você tocou a sequência toda ao contrário!",true);placar(certos,total);await dormir(2400);}
+    else{
+      falar("Não era essa. Veja a ordem certa, de trás para frente.");placar(certos,total);await dormir(2600);
+      if(!await tocarSeq(volta,token,-1))return;
+      placar(certos,total);await dormir(1200);
+    }
+  }
+}
+// ---- Repita o ritmo: o ritmo toca numa tecla só ----
+// Cada ritmo é a distância entre um toque e o próximo, em tempos.
+const RITMO_NIVEIS=[
+  {bpm:72,tol:.3,lista:[[1,1,1],[2,1,1],[1,1,2],[1,2,1],[2,2,1]]},
+  {bpm:76,tol:.27,lista:[[1,.5,.5,1],[.5,.5,1,1],[1,1,.5,.5],[.5,.5,.5,.5,1],[1,.5,.5,.5,.5]]},
+  {bpm:80,tol:.25,lista:[[1,.5,.5,1,1,1],[.5,.5,1,.5,.5,1],[2,1,1,.5,.5],[1,1,.5,.5,2,1],[.5,.5,1,1,.5,.5,1]]},
+  {bpm:80,tol:.25,lista:[[1.5,.5,1,1],[1.5,.5,1.5,.5],[.5,1,.5,1,1],[1,1.5,.5,1],[.5,1,.5,1.5,.5,1]]}
+];
+const RITMO_TECLA=0;   // o ritmo é mostrado no botão Dó (e no LED dele)
+async function tocarRitmo(pausas,bpm,token){
+  const tempo=60000/bpm;
+  for(let k=0;k<=pausas.length;k++){
+    if(token!==exToken)return false;
+    exProg.textContent="A página está tocando o ritmo. Só escute.";   // sem contador, para não parecer que conta os seus toques
+    const espera=k<pausas.length?pausas[k]*tempo:400,aceso=Math.min(espera*.6,300);
+    luz(RITMO_TECLA,true);piano(RITMO_TECLA);await dormir(aceso);luz(RITMO_TECLA,false);await dormir(espera-aceso);
+  }
+  exProg.textContent="";
+  return token===exToken;
+}
+function esperarRitmo(n){   // junta os horários dos toques; para quando chegar a n toques ou ficar 3 s parado
+  return new Promise(res=>{
+    const t=[];let timer=0;
+    const fim=v=>{clearTimeout(timer);exEntrada=null;exResolve=null;res(v);};
+    exResolve=v=>{clearTimeout(timer);res(v);};
+    exEntrada=()=>{
+      t.push(performance.now());clearTimeout(timer);
+      exProg.textContent="Seus toques: "+t.length+" de "+n;
+      if(t.length>=n){fim(t);return;}
+      timer=setTimeout(()=>fim(t),3000);
+    };
+  });
+}
+let ritmoUltimoToque=0;   // hora do último toque feito fora da vez (enquanto a página tocava)
+async function ritmoAbrirVez(token){
+  // Enquanto a página toca, os toques são ignorados. Antes de abrir a vez,
+  // espera a pessoa parar de tocar junto, para nenhum toque atrasado entrar na tentativa.
+  exEntrada=()=>{ritmoUltimoToque=performance.now();};
+  await dormir(600);
+  while(token===exToken&&performance.now()-ritmoUltimoToque<900)await dormir(100);
+  exEntrada=null;
+  return token===exToken;
+}
+async function exRitmo(nivel){
+  exLimpar();ac();exRepetir=exPedirRepeticao;
+  const token=exToken;exEscolha.hidden=true;exAcoes.hidden=false;
+  const {bpm,tol,lista}=RITMO_NIVEIS[nivel],tempo=60000/bpm,TENTATIVAS=3;
+  let certos=0,total=0,ultimo=-1;
+  while(token===exToken){
+    let id;do{id=sorteio(lista.length);}while(id===ultimo&&lista.length>1);ultimo=id;
+    const pausas=lista[id],n=pausas.length+1;
+    let ok=false;
+    for(let tentativa=1;tentativa<=TENTATIVAS&&!ok;tentativa++){   // o mesmo ritmo, até 3 tentativas
+      let t;
+      do{
+        opcoes([]);exEntrada=null;
+        falar(tentativa===1?"Escute o ritmo.":"Escute de novo o mesmo ritmo.");await dormir(1500);
+        exEntrada=()=>{ritmoUltimoToque=performance.now();};   // toques durante a demonstração não contam
+        if(!await tocarRitmo(pausas,bpm,token))return;
+        if(!await ritmoAbrirVez(token))return;
+        falar("Sua vez! Toque o mesmo ritmo em qualquer botão."+(tentativa>1?" Tentativa "+tentativa+" de "+TENTATIVAS+".":""));
+        exProg.textContent="Seus toques: 0 de "+n;
+        t=await esperarRitmo(n);
+      }while(t==="repetir"&&token===exToken);
+      if(token!==exToken||t==="cancelado")return;
+      let msg;
+      if(t.length<n)msg="Faltaram toques: você tocou "+t.length+" de "+n+".";
+      else{
+        // compara os espaços entre os toques; o andamento pode ser um pouco diferente
+        const u=t.slice(1).map((x,k)=>x-t[k]),somaU=u.reduce((a,b)=>a+b,0),somaE=pausas.reduce((a,b)=>a+b,0);
+        const erros=u.map((x,k)=>x/somaU*somaE-pausas[k]);   // em tempos
+        let pior=0;erros.forEach((e,k)=>{if(Math.abs(e)>Math.abs(erros[pior]))pior=k;});
+        const ritmoOk=Math.abs(erros[pior])<=tol,velocidade=somaU/(somaE*tempo);
+        if(ritmoOk&&velocidade>.6&&velocidade<1.6){ok=true;msg="Isso! Você repetiu o ritmo certinho!";}
+        else if(ritmoOk)msg=velocidade<=.6?"O ritmo está certo, mas você tocou rápido demais.":"O ritmo está certo, mas você tocou devagar demais.";
+        else msg="Quase! O toque "+(pior+2)+" veio "+(erros[pior]<0?"cedo":"tarde")+" demais.";
+      }
+      if(ok){certos++;total++;falar(msg,true);placar(certos,total);await dormir(2200);}
+      else if(tentativa<TENTATIVAS){falar(msg);exProg.textContent="";await dormir(2600);}
+      else{total++;falar(msg+" Vamos para outro ritmo.");placar(certos,total);await dormir(2800);}
+    }
+  }
+}
+// ---- Desafio: melodia com notas e ritmo ----
+// Cada melodia é uma lista de [botão, duração em tempos]. Andamento calmo e tolerância generosa.
+const DESAFIOS=[
+  [[0,1],[1,1],[2,2]],
+  [[0,1],[2,1],[4,1],[2,1],[0,2]],
+  [[0,1],[0,.5],[0,.5],[1,1],[2,2]],
+  [[0,.5],[1,.5],[2,.5],[3,.5],[3,1],[3,1]],
+  [[2,1],[1,1],[0,1],[1,1],[2,1],[2,1],[2,2]],
+  [[0,1],[0,1],[4,1],[4,1],[5,1],[5,1],[4,2]],
+  [[2,1],[2,1],[3,1],[4,1],[4,1],[3,1],[2,1],[1,1]],
+  [[0,1],[0,1],[1,1],[2,1],[2,1.5],[1,.5],[1,2]]
+];
+const DESAFIO_BPM=66,DESAFIO_TOL=.35;
+async function tocarMelodia(mel,token){
+  const tempo=60000/DESAFIO_BPM;
+  for(const [i,d] of mel){
+    if(token!==exToken)return false;
+    exProg.textContent="A página está tocando a melodia. Só escute.";
+    const espera=d*tempo,aceso=Math.min(espera*.7,450);
+    luz(i,true);piano(i);await dormir(aceso);luz(i,false);await dormir(espera-aceso);
+  }
+  exProg.textContent="";
+  return token===exToken;
+}
+function esperarMelodia(notas){   // para no primeiro erro de nota, quando acabar, ou após 4 s parado
+  return new Promise(res=>{
+    const t=[];let timer=0;
+    const fim=v=>{clearTimeout(timer);exEntrada=null;exResolve=null;res(v);};
+    exResolve=v=>{clearTimeout(timer);res(v);};
+    exEntrada=i=>{
+      clearTimeout(timer);
+      if(i!==notas[t.length]){fim({t,errou:t.length,tocou:i});return;}
+      t.push(performance.now());
+      exProg.textContent="Notas certas: "+t.length+" de "+notas.length;
+      if(t.length>=notas.length){fim({t});return;}
+      timer=setTimeout(()=>fim({t}),4000);
+    };
+  });
+}
+async function exDesafio(id){
+  exLimpar();ac();exRepetir=exPedirRepeticao;
+  const token=exToken;exEscolha.hidden=true;exAcoes.hidden=false;
+  const mel=DESAFIOS[id],notas=mel.map(x=>x[0]),pausas=mel.slice(0,-1).map(x=>x[1]),n=notas.length;
+  const tempo=60000/DESAFIO_BPM,usadas=[...new Set(notas)];
+  for(let tentativa=1;token===exToken;tentativa++){
+    let r;
+    do{
+      opcoes([]);exEntrada=null;
+      falar(tentativa===1?"Escute a melodia com atenção: as notas e o ritmo.":"Escute a melodia mais uma vez.");await dormir(2200);
+      exEntrada=()=>{ritmoUltimoToque=performance.now();};   // toques durante a demonstração não contam
+      if(!await tocarMelodia(mel,token))return;
+      if(!await ritmoAbrirVez(token))return;
+      falar("Sua vez! Toque a mesma melodia. As notas dela estão marcadas.");
+      opcoes(usadas);exProg.textContent="Notas certas: 0 de "+n;
+      r=await esperarMelodia(notas);
+    }while(r==="repetir"&&token===exToken);
+    opcoes([]);
+    if(token!==exToken||r==="cancelado")return;
+    const ord=k=>["primeira","segunda","terceira","quarta","quinta","sexta","sétima","oitava","nona","décima"][k]||(k+1)+"ª";
+    let msg,ok=false;
+    if(r.errou!==undefined)msg="A "+ord(r.errou)+" nota era "+nomeNota(notas[r.errou])+".";
+    else if(r.t.length<n)msg="Você acertou "+r.t.length+" notas. Faltaram "+(n-r.t.length)+".";
+    else{
+      const t=r.t,u=t.slice(1).map((x,k)=>x-t[k]),somaU=u.reduce((a,b)=>a+b,0),somaE=pausas.reduce((a,b)=>a+b,0);
+      const erros=u.map((x,k)=>x/somaU*somaE-pausas[k]);
+      let pior=0;erros.forEach((e,k)=>{if(Math.abs(e)>Math.abs(erros[pior]))pior=k;});
+      const vel=somaU/(somaE*tempo);
+      if(Math.abs(erros[pior])<=DESAFIO_TOL&&vel>.5&&vel<2)ok=true;
+      else if(Math.abs(erros[pior])<=DESAFIO_TOL)msg="As notas estão certas! Só toque "+(vel<=.5?"um pouco mais devagar.":"um pouco mais depressa.");
+      else msg="As notas estão certas! Só a "+ord(pior)+" nota durou "+(erros[pior]<0?"pouco":"demais")+".";
+    }
+    if(ok){
+      falar("Parabéns! Você tocou a melodia certinho!"+(tentativa>1?" Conseguiu na tentativa "+tentativa+".":""),true);
+      exAcoes.hidden=true;exEscolha.hidden=false;
+      await comemorar(token);
+      return;
+    }
+    falar(msg+" Vamos tentar de novo.");
+    await dormir(3600);
+  }
+}
+document.querySelectorAll("[data-desafio]").forEach(b=>b.onclick=()=>exDesafio(+b.dataset.desafio));
+document.querySelectorAll("[data-contrario]").forEach(b=>b.onclick=()=>exContrario(+b.dataset.contrario));
+document.querySelectorAll("[data-ritmo]").forEach(b=>b.onclick=()=>exRitmo(+b.dataset.ritmo));
+document.querySelectorAll("[data-sumiu]").forEach(b=>b.onclick=()=>exSumiu(+b.dataset.sumiu));
+document.querySelectorAll("[data-grave]").forEach(b=>b.onclick=()=>exGraveAguda(+b.dataset.grave));
 exAbrir.onclick=()=>{
   const abrir=exPainel.hidden;
   exParar();exPainel.hidden=!abrir;
   exAbrir.textContent=abrir?"Fechar exercícios":"Exercícios";
 };
 document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>exIniciar(+b.dataset.ex));
-el("ex-ouvir").onclick=()=>exIniciar(exAtual);
+el("ex-ouvir").onclick=()=>exRepetir();
 el("ex-parar").onclick=exParar;
 function exVisivel(){   // exercícios só aparecem com o piano
   const piano_=sel.value==="piano";
@@ -365,10 +811,167 @@ function exVisivel(){   // exercícios só aparecem com o piano
 sel.addEventListener("change",exVisivel);exVisivel();
 const KEYS="12345qwertasdfgzxcvb67890";
 addEventListener("keydown",e=>{
-  if(e.repeat||e.target.tagName==="SELECT"||e.target.tagName==="BUTTON")return;
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;   // letras e números funcionam mesmo com um botão em foco
   const i=KEYS.indexOf(e.key.toLowerCase());if(i>=0)press(i);
 });
 labels();
+// ---- Jogo do ritmo: toque o botão certo quando a bolinha chegar na linha ----
+// Cada música é uma lista de [botão, duração em tempos].
+// Só as 5 primeiras notas (Dó a Sol = botões 0 a 4, a primeira fileira do painel).
+var RT_MUSICAS=[
+  [[0,1],[1,1],[2,1],[3,1],[4,2],[3,1],[2,1],[1,1],[0,2],[0,1],[2,1],[4,2],[2,1],[0,2]],
+  [[0,1],[2,1],[4,2],[2,1],[0,2],[1,1],[3,1],[1,2],[0,1],[2,1],[4,1],[3,1],[2,1],[1,1],[0,2]],
+  [[2,1],[1,1],[0,1],[1,1],[2,1],[2,1],[2,2],[1,1],[1,1],[1,2],[2,1],[4,1],[4,2],
+   [2,1],[1,1],[0,1],[1,1],[2,1],[2,1],[2,1],[2,1],[1,1],[1,1],[2,1],[1,1],[0,2]],
+  [[2,1],[2,1],[3,1],[4,1],[4,1],[3,1],[2,1],[1,1],[0,1],[0,1],[1,1],[2,1],[2,1.5],[1,.5],[1,2]],
+  [[0,.5],[1,.5],[2,.5],[3,.5],[3,1],[3,1],[0,.5],[1,.5],[0,.5],[1,.5],[1,1],[1,1],
+   [0,.5],[4,.5],[3,.5],[2,.5],[2,1],[2,1],[0,.5],[1,.5],[2,.5],[3,.5],[3,1],[3,2]],
+  [[0,1],[1,1],[0,1],[2,1],[0,1],[3,1],[0,1],[4,2],[3,1],[4,1],[2,1],[4,1],[1,1],[4,1],[0,2]],
+  [[2,1],[2,1],[3,1],[4,1],[4,1],[3,1],[2,1],[1,1],[0,1],[0,1],[1,1],[2,1],[1,1.5],[0,.5],[0,2]],
+  [[0,.5],[1,.5],[2,1],[1,.5],[2,.5],[3,1],[2,.5],[3,.5],[4,1],[3,.5],[2,.5],[1,.5],[0,.5],[0,2]]
+];
+var RT_PERFEITO=110,RT_BOM=230,RT_PERTO=450; // janelas de tempo em milissegundos (generosas, por causa do Bluetooth)
+var RT=null;
+var RT_CORES=["#b5523b","#b0701a","#5f7f3a","#2f7f7a","#6a5a8c"];
+(function(){   // teclas grandes embaixo da pista
+  const caixa=document.getElementById("rt-teclas");
+  for(let i=0;i<5;i++){
+    const b=document.createElement("button");b.type="button";b.className="rt-tecla";b.style.setProperty("--c",RT_CORES[i]);
+    b.innerHTML=NOTES_PT[i]+"<small>"+(i+1)+"</small>";
+    b.addEventListener("pointerdown",e=>{e.preventDefault();press(i);});
+    caixa.appendChild(b);
+  }
+})();
+function rtTeclaBrilho(i){const b=document.querySelectorAll(".rt-tecla")[i];if(!b)return;b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),140);}
+function rtGuardar(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function rtLer(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function rtRecorde(){
+  const r=rtLer("ritmo-recorde-"+el("rt-musica").value);
+  el("rt-recorde").textContent=r?"Seu recorde nesta música: "+r+" pontos":"";
+}
+function rtLimparTela(){
+  el("rt-pista").querySelectorAll(".rt-nota").forEach(n=>n.remove());
+  el("rt-fb").textContent="";
+  document.querySelectorAll(".rt-tecla").forEach(b=>b.classList.remove("vem"));
+}
+function rtReset(){   // volta para a lista de exercícios
+  if(RT){RT=null;rtLimparTela();}
+  el("rt").hidden=true;el("rt-jogo").hidden=true;
+}
+function rtPlacar(){
+  el("rt-pontos").textContent=RT.pontos;el("rt-combo").textContent=RT.combo;
+  el("rt-acertos").textContent=RT.acertos;el("rt-erros").textContent=RT.erros;
+}
+function rtAviso(t,ruim){
+  const fb=el("rt-fb");fb.textContent=t;fb.classList.toggle("ruim",!!ruim);
+  clearTimeout(RT.fbTimer);RT.fbTimer=setTimeout(()=>{fb.textContent="";},600);
+}
+function rtClique(quando,forte){   // batida do contador antes da música
+  const c=ac();tone("square",forte?1320:880,c.currentTime+Math.max(0,quando/1000),.002,.12,.06);
+}
+function rtAbrir(musica){
+  if(musica!==undefined)el("rt-musica").value=musica;
+  exLimpar();exMsg.textContent="";exProg.textContent="";el("rt-estrelas").textContent="";
+  exEscolha.hidden=true;exAcoes.hidden=true;el("rt-jogo").hidden=true;el("rt").hidden=false;
+  rtRecorde();el("rt-comecar").textContent="Começar";el("rt-comecar").focus();
+}
+function rtComecar(){
+  exLimpar();ac();
+  const idMusica=+el("rt-musica").value,bpm=+el("rt-vel").value,tempo=60000/bpm;
+  const token=exToken,agora=performance.now();
+  const ida=Math.max(2000,tempo*3);                  // tempo que a nota leva para cair até a linha
+  const inicio=agora+Math.max(4*tempo,ida)+400;      // primeira nota
+  const pista=el("rt-pista");
+  let b=0;
+  const notas=RT_MUSICAS[idMusica].map(([i,d])=>{
+    const n={i,t:inicio+b*tempo,estado:"espera",div:document.createElement("div")};
+    n.div.className="rt-nota";n.div.style.setProperty("--c",RT_CORES[i]);
+    n.div.style.left="calc("+(i*20)+"% + 6px)";n.div.textContent=NOTES_PT[i];
+    n.div.style.transform="translateY(-100px)";
+    b+=d;return n;
+  });
+  RT={token,idMusica,ida,notas,fim:inicio+b*tempo,pontos:0,combo:0,maxCombo:0,acertos:0,perfeitos:0,erros:0,led:-1,fbTimer:0};
+  el("rt").hidden=true;el("rt-jogo").hidden=false;rtPlacar();rtLimparTela();
+  notas.forEach(n=>pista.insertBefore(n.div,el("rt-fb")));
+  pista.focus();
+  exMsg.classList.remove("ok");exMsg.textContent="Prepare-se...";
+  for(let k=4;k>=1;k--){                              // 4 batidas antes da primeira nota
+    const q=inicio-k*tempo-agora;
+    rtClique(q,k===4);
+    setTimeout(()=>{if(RT&&RT.token===token)exMsg.textContent=k>1?String(k-1):"Já!";},q);
+  }
+  setTimeout(()=>{if(RT&&RT.token===token)exMsg.textContent="";},inicio+tempo-agora);
+  exEntrada=i=>{rtTeclaBrilho(i);rtToque(i);};
+  requestAnimationFrame(rtQuadro);
+}
+function rtToque(i){
+  if(!RT)return;
+  const agora=performance.now();
+  let melhor=null,perto=false;
+  for(const n of RT.notas){
+    if(n.estado!=="espera")continue;
+    const dt=Math.abs(agora-n.t);
+    if(dt<=RT_PERTO)perto=true;
+    if(n.i===i&&dt<=RT_BOM&&(!melhor||dt<Math.abs(agora-melhor.t)))melhor=n;
+  }
+  if(melhor){
+    const dt=Math.abs(agora-melhor.t),perf=dt<=RT_PERFEITO;
+    melhor.estado="ok";melhor.div.classList.add("ok");
+    RT.acertos++;if(perf)RT.perfeitos++;
+    RT.combo++;RT.maxCombo=Math.max(RT.maxCombo,RT.combo);
+    RT.pontos+=(perf?100:50)+10*Math.min(RT.combo,10);
+    rtAviso(perf?"Perfeito!":(agora<melhor.t?"Bom! (um pouco cedo)":"Bom! (um pouco tarde)"));
+  }else if(perto){                                    // tocou outro botão perto da hora de uma nota
+    RT.erros++;RT.combo=0;rtAviso("Botão errado",true);
+  }
+  rtPlacar();
+}
+function rtQuadro(){
+  if(!RT)return;
+  if(RT.token!==exToken){RT=null;rtLimparTela();return;}  // o exercício foi cancelado
+  const agora=performance.now(),pista=el("rt-pista"),linha=pista.clientHeight-64;
+  const vem=new Set();
+  let proxima=null;
+  for(const n of RT.notas){
+    if(n.estado==="espera"&&agora>n.t+RT_BOM){        // passou da hora: perdeu
+      n.estado="perdeu";n.div.classList.add("perdeu");RT.erros++;RT.combo=0;rtAviso("Perdeu",true);rtPlacar();
+    }
+    const y=linha-(n.t-agora)/RT.ida*linha;           // cai de cima até a linha
+    if(n.estado!=="ok")n.div.style.transform="translateY("+y.toFixed(1)+"px)";
+    if(n.estado==="espera"){
+      if(n.t-agora<RT_PERTO)vem.add(n.i);             // a tecla da coluna acende quando a nota está chegando
+      if(!proxima)proxima=n;
+    }
+  }
+  document.querySelectorAll(".rt-tecla").forEach((b,i)=>b.classList.toggle("vem",vem.has(i)));
+  // LED do painel físico: acende o botão da próxima nota pouco antes da hora
+  const led=(proxima&&proxima.t-agora<700)?proxima.i:-1;
+  if(led!==RT.led){RT.led=led;ledEnviar(led<0?255:led);}
+  if(agora>RT.fim+800){rtFim();return;}
+  requestAnimationFrame(rtQuadro);
+}
+function rtFim(){
+  const r=RT,total=r.notas.length;RT=null;exEntrada=null;rtLimparTela();ledEnviar(255);
+  const nota=(r.perfeitos+.6*(r.acertos-r.perfeitos))/total-.05*r.erros;
+  const estrelas=nota>=.85?3:nota>=.6?2:nota>=.3?1:0;
+  const chave="ritmo-recorde-"+r.idMusica,antes=+(rtLer(chave)||0),recorde=r.pontos>antes;
+  if(recorde)rtGuardar(chave,r.pontos);
+  el("rt-jogo").hidden=true;el("rt").hidden=false;
+  el("rt-estrelas").textContent="★".repeat(estrelas)+"☆".repeat(3-estrelas);
+  el("rt-comecar").textContent="Jogar de novo";
+  rtRecorde();
+  const frase=["Vamos tentar de novo? Comece mais devagar.","Bom começo!","Muito bem!","Incrível!"][estrelas];
+  falar(frase+" Você acertou "+r.acertos+" de "+total+" notas"+(recorde?" e fez um novo recorde!":"."),estrelas>=2);
+  exProg.textContent=r.pontos+" pontos · "+r.perfeitos+" perfeitas · maior sequência: "+r.maxCombo+" · erros: "+r.erros;
+  el("rt-comecar").focus();
+  if(estrelas===3)comemorar(exToken);
+}
+document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>rtAbrir(b.dataset.rt));
+el("rt-comecar").onclick=rtComecar;
+el("rt-voltar").onclick=exParar;
+el("rt-parar").onclick=()=>rtAbrir();
+el("rt-musica").addEventListener("change",rtRecorde);
 </script>
 </body>
 </html>
